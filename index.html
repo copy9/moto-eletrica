@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faísca Motos Elétricas</title>
+<meta name="claude:search" content="Site de concessionária de motos elétricas estilo scooter de pneu largo, com páginas de início, catálogo, detalhe de cada modelo, sobre a loja e contato. O visitante compara modelos, troca a cor do banco, simula parcelas e economia e chama a loja pelo WhatsApp. Visual limpo de showroom, fotos de estúdio em fundo claro, tipografia forte e faixas escuras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium dealership website, calm and confident
+   IDEA the manufacturer's showroom page: studio photography on a seamless grey sweep, model name large, spec numbers in a row
+   PICTURE the scooter photographed big on the studio sweep, seat colour switchable, with numbered callouts on a detail view
+   COLOUR white ground, ink #121212, studio grey sweep, near-black bands, cognac leather #9c4f25 as the single accent
+   TYPE Inter Tight 800 display + Inter text
+   LAYOUT laptop: title column left, product filling the sweep right, spec row under; phone: title, product, buttons, specs in 2×2 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#121212,#f2f1ee);--mut:light-dark(#62625f,#a3a29e);--line:light-dark(#e6e5e1,#26262a);--soft:light-dark(#f6f5f2,#17171a);--studio:#efeeeb;--studio2:#e2e0db;--acc:light-dark(#9c4f25,#d98a5a);--dark:#121213;--card:light-dark(#fff,#151517);--ok:#1f8f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,64px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:22px;letter-spacing:-.015em}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.nw{white-space:nowrap}
+.lead{font-size:18px;color:var(--mut)}
+/* top + header */
+.top{background:var(--dark);color:#e9e7e2;font-size:14px;text-align:center;padding:9px 16px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font:500 12px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-top:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 14px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:var(--mut);border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:var(--acc);color:#fff}
+.btn.wa{background:var(--ok);color:#fff}
+.btn.ghost{border-color:color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:inherit}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{min-height:44px;padding:0 18px}
+.btn svg{width:18px;height:18px}
+:is(a,button,select,input,textarea):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* studio */
+.studio{background:radial-gradient(120% 90% at 60% 30%,#fbfaf8 0%,var(--studio) 55%,var(--studio2) 100%);color:#121212}
+.studio img.p{mix-blend-mode:multiply}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero .lead{color:#55554f}
+.hero .btn.pri{background:#121212;color:#fff}
+.hero .btn.ghost{border-color:#12121255;color:#121212}
+.from{font-size:15px;color:#55554f;margin:20px 0 4px}
+.from b{display:block;font:800 34px/1.1 "Inter Tight",sans-serif;color:#121212;letter-spacing:-.02em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.shot{position:relative}
+.shot img.p{width:100%;transition:opacity .25s}
+.sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sw button{width:36px;height:36px;border-radius:50%;cursor:pointer;border:0;box-shadow:0 0 0 1px #0002 inset;outline-offset:3px;position:relative}
+.sw button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent}
+.sw button[aria-pressed=true]::after{border-color:#121212}
+.swl{font-size:14px;color:#55554f;margin-top:10px}
+.swrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #12121222;margin-top:clamp(20px,3vw,36px)}
+.kpis div{padding:20px 18px 4px 0}
+.kpis div+div{padding-left:18px;border-left:1px solid #12121222}
+.kpis b{display:block;font:800 clamp(26px,3vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.kpis span{font-size:14px;color:#55554f}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);transition:border-color .2s}
+.card:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.card .ph{position:relative;padding:8px 16px 0}
+.card .ph img{margin:0 auto;width:86%}
+.card .ph .tag{position:absolute;top:12px;left:12px}
+.card .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0}
+.line{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:4px;background:#fff;color:#121212;border:1px solid #0001}
+.tag.auto{background:#e3efe7;border-color:#c5dccd}
+.card .foot{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.price{font:800 26px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.price small{display:block;font:400 13px Inter,sans-serif;color:var(--mut);margin-top:5px;letter-spacing:0}
+.more{font-weight:600;font-size:14px;color:var(--acc);white-space:nowrap}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{margin:0}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+/* feature callouts */
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.feat .shot{border-radius:12px;overflow:hidden}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/30px Inter,sans-serif;text-align:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}
+.flist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.flist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.flist i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/30px Inter,sans-serif;text-align:center}
+.flist b{display:block;font-size:17px}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px;padding:0;border:0;background:none}
+.two-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bars .row{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:14px;align-items:center;margin:14px 0}
+.bars .tr{height:40px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bars .fl{height:100%;transition:width .35s}
+.bars .v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.save{font:800 clamp(44px,5.5vw,68px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--acc)}
+/* categories, steps */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cats div{border-top:2px solid var(--ink);padding-top:18px}
+.cats div.dim{border-top-color:var(--line)}
+.cats ul{padding-left:18px;margin:0 0 10px}
+.cats li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps svg{width:34px;height:34px;color:var(--acc);margin-bottom:12px}
+.steps b{font:700 19px/1.2 "Inter Tight",sans-serif;display:block;margin-bottom:6px}
+.dark{background:var(--dark);color:#f2f1ee}
+.dark .mut,.dark .lead{color:#b4b2ac}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta .btn.pri{background:#fff;color:#121212}
+.cta .btn.ghost{border-color:#ffffff66;color:#fff}
+.cta .ph{background:radial-gradient(closest-side,#2b2b2e,#121213);border-radius:12px;padding:10px}
+.cta .ph img{filter:drop-shadow(0 20px 20px #0008)}
+.ctaimg{border-radius:12px;overflow:hidden}
+/* catalog */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.chip{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+.filters select{width:auto;margin-left:auto}
+.count{font-size:14px;color:var(--mut)}
+/* detail */
+.pagehead{padding-top:clamp(24px,3vw,40px);padding-bottom:0}
+.crumb{font-size:14px;color:var(--mut)}
+.crumb a{color:var(--mut)}
+.det{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.det .shot{border-radius:12px;padding:10px 20px 20px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.thumbs button{width:84px;border:1.5px solid var(--line);border-radius:8px;padding:2px;cursor:pointer;background:var(--studio)}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{mix-blend-mode:multiply}
+.buy{position:sticky;top:90px}
+.big{font:800 clamp(40px,4.5vw,54px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;margin:20px 0}
+.keys div{padding:14px 16px}
+.keys div+div{border-left:1px solid var(--line)}
+.keys b{display:block;font:800 24px/1.1 "Inter Tight",sans-serif}
+.keys span{font-size:13px;color:var(--mut)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:13px 8px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;width:40%;color:var(--mut)}
+.inst{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.specwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.svc div{background:var(--card);padding:22px}
+.svc svg{width:28px;height:28px;color:var(--acc);margin-bottom:10px}
+.svc b{display:block;font:700 18px/1.2 "Inter Tight",sans-serif;margin-bottom:6px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut)}
+.ok{background:#e9f4ed;color:#123d24;border:1px solid #c5dccd;border-radius:8px;padding:16px;margin-top:14px}
+.err{background:var(--soft);border:1px solid var(--acc);border-radius:8px;padding:12px 14px;margin-top:14px}
+.ctable th{width:32%}
+footer{background:var(--dark);color:#c9c7c1;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer b{color:#fff;display:block;margin-bottom:10px}
+footer .logo{color:#fff}
+.legal{border-top:1px solid #ffffff1f;margin-top:36px;padding-top:20px;font-size:13px;color:#8f8d88;max-width:1240px;margin-inline:auto}
+.page{display:none}.page.on{display:block}
+@media(max-width:900px){.hgrid,.det,.calc,.two,.feat,.cta .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.buy{position:static}footer .wrap{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}.specwrap{grid-template-columns:minmax(0,1fr)}.hero .shot{order:-1}}
+@media(max-width:600px){.cats{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;width:100%;justify-content:space-between}nav a{padding:10px 6px}.hdrcta{display:none}.filters select{margin-left:0;width:100%}.bars .row{grid-template-columns:6.5em minmax(0,1fr) auto}footer .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.keys b{font-size:20px}.two-in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">Test-drive gratuito na loja. Cartão em até 12× sem juros ou 5% de desconto no Pix.</div>
+<header><div class="bar">
+<a class="logo" href="#inicio" aria-label="Faísca Motos Elétricas, início"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="currentColor"/><path d="M17 4 8 17h6l-2 9 10-13h-6z" fill="#d98a5a"/></svg><span>Faísca<small>Motos elétricas</small></span></a>
+<nav aria-label="Páginas"><a href="#inicio" data-p="inicio">Início</a><a href="#catalogo" data-p="catalogo">Modelos</a><a href="#sobre" data-p="sobre">A loja</a><a href="#contato" data-p="contato">Contato</a></nav>
+<a class="btn pri sm hdrcta" href="#contato">Agendar test-drive</a>
+</div></header>
+
+<main>
+<!-- INÍCIO -->
+<section class="page" id="p-inicio">
+<div class="hero studio band"><div class="wrap hgrid">
+<div>
+<h1>A scooter elétrica que roda a cidade inteira com uma carga</h1>
+<p class="lead">Pneus largos, banco de couro, bateria de lítio removível e recarga em qualquer tomada. Seis modelos para o dia a dia, o trabalho e as entregas.</p>
+<div class="from">A partir de<b id="fromPrice">R$ 7.490</b></div>
+<div class="acts"><a class="btn pri" href="#catalogo">Conhecer os modelos</a><a class="btn ghost" href="#contato">Agendar test-drive</a></div>
+</div>
+<div class="shot">
+<img class="p" id="heroImg" src="img/conhaque.jpg" alt="Scooter elétrica citycoco preta com banco conhaque" width="1430" height="1224">
+<div class="swrow"><div class="sw" id="heroSw" aria-label="Cor do banco"></div><span class="swl">Banco <b id="heroColor">Conhaque</b></span></div>
+</div>
+</div>
+<div class="wrap kpis">
+<div><b>110 km</b><span>de autonomia máxima</span></div>
+<div><b id="kmCost">R$ 0,02</b><span>de energia por km</span></div>
+<div><b>4.000 W</b><span>no modelo mais forte</span></div>
+<div><b>5 a 8 h</b><span>para carga completa</span></div>
+</div>
+</div>
+
+<div class="band"><div class="wrap">
+<div class="head"><div><h2>Mais procurados</h2><p class="mut" style="margin:0">Os modelos que mais saem da loja.</p></div><a class="btn ghost sm" href="#catalogo">Ver todos os modelos</a></div>
+<div class="grid" id="featured"></div>
+<p class="note">Preços, fichas técnicas e condições são exemplos ilustrativos.</p>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap feat">
+<div class="shot studio">
+<img class="p" src="img/conhaque.jpg" alt="Detalhes da scooter elétrica" width="1430" height="1224">
+<span class="pin" style="left:33%;top:45%">1</span>
+<span class="pin" style="left:68%;top:49%">2</span>
+<span class="pin" style="left:60%;top:63%">3</span>
+<span class="pin" style="left:76%;top:62%">4</span>
+<span class="pin" style="left:22%;top:80%">5</span>
+</div>
+<div>
+<h2>Feita para o asfalto brasileiro</h2>
+<ul class="flist">
+<li><i>1</i><div><b>Farol full LED</b><span class="mut">Facho largo e piscas integrados para rodar à noite.</span></div></li>
+<li><i>2</i><div><b>Banco de couro com encosto</b><span class="mut">Espaço para garupa e cinco opções de cor.</span></div></li>
+<li><i>3</i><div><b>Bateria de lítio removível</b><span class="mut">Sai com chave e carrega em casa ou no trabalho.</span></div></li>
+<li><i>4</i><div><b>Suspensão traseira dupla</b><span class="mut">Molas reguláveis que seguram buraco e lombada.</span></div></li>
+<li><i>5</i><div><b>Pneu largo 18 × 9,5"</b><span class="mut">Mais aderência e estabilidade no paralelepípedo.</span></div></li>
+</ul>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap calc">
+<div>
+<h2>Quanto você economiza por mês</h2>
+<p class="lead">Compare o gasto de energia de uma scooter elétrica com o combustível de uma moto 160 cc, rodando 22 dias por mês.</p>
+<div class="panel">
+<label for="km">Distância por dia: <span id="kmOut">30</span> km</label>
+<input id="km" type="range" min="5" max="100" step="5" value="30">
+<div class="two-in">
+<div><label for="gas">Gasolina (R$/litro)</label><input id="gas" type="number" min="3" max="12" step="0.1" value="6.30" inputmode="decimal"></div>
+<div><label for="kwh">Energia (R$/kWh)</label><input id="kwh" type="number" min="0.3" max="2" step="0.05" value="0.90" inputmode="decimal"></div>
+</div>
+</div>
+</div>
+<div>
+<div class="bars" id="bars"></div>
+<p style="margin:26px 0 6px" class="mut">Economia estimada</p>
+<div class="save" id="save">R$ 0</div>
+<p class="note">Considera 40 km/l na moto a gasolina e 24 Wh/km na elétrica. Não inclui manutenção, IPVA ou seguro.</p>
+</div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Qual categoria é a sua</h2>
+<p class="lead">Desde 1º de janeiro de 2026 a Resolução Contran 996/2023 vale por completo. Confira as regras no Detran do seu estado.</p>
+<div class="cats">
+<div><h3>Autopropelido</h3><ul><li>Até 1.000 W e 32 km/h</li><li>Sem placa e sem habilitação</li><li>Ciclovia onde a cidade permitir</li></ul><p class="mut small">Faísca Mini 1000</p></div>
+<div><h3>Ciclomotor</h3><ul><li>Até 4.000 W e 50 km/h</li><li>ACC ou CNH A, placa e licenciamento</li><li>Capacete para condutor e garupa</li></ul><p class="mut small">Classic, Urban, Dupla, Max e Cargo</p></div>
+<div class="dim"><h3>Acima disso</h3><ul><li>Mais de 4.000 W ou 50 km/h</li><li>Classificada como motoneta ou moto</li><li>CNH categoria A</li></ul><p class="mut small">Fora da nossa linha</p></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Como comprar</h2>
+<div class="steps">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><b>Escolha o modelo</b><span class="mut">Compare autonomia, potência e preço.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Agende o test-drive</b><span class="mut">Ande na scooter antes de decidir.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>Pague como preferir</b><span class="mut">Pix com 5% de desconto ou até 12× sem juros.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12l5 5L20 6"/></svg><b>Saia rodando</b><span class="mut">Nota fiscal, manual e ajuda com a documentação.</span></div>
+</div>
+</div></div>
+
+<div class="band dark cta"><div class="wrap">
+<div><h2>Venha testar na loja</h2><p class="lead">Escolha o modelo, a cor do banco e marque um horário. O test-drive leva 15 minutos e não tem custo.</p><div class="acts"><a class="btn pri" href="#contato">Agendar test-drive</a><a class="btn ghost" href="#catalogo">Ver modelos</a></div></div>
+<div class="ctaimg studio"><img class="p" src="img/vermelho.jpg" alt="Scooter elétrica com banco vermelho" width="1430" height="1224" loading="lazy"></div>
+</div></div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="page" id="p-catalogo">
+<div class="band studio" style="padding-bottom:36px"><div class="wrap">
+<h1>Modelos</h1>
+<p class="lead" style="color:#55554f;margin:0">Todas com pneu largo, farol de LED, banco de couro sintético e bateria de lítio removível.</p>
+</div></div>
+<div class="band" style="padding-top:28px"><div class="wrap">
+<div class="filters" role="group" aria-label="Filtrar modelos">
+<button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+<button class="chip" data-f="Ciclomotor" aria-pressed="false">Ciclomotor</button>
+<button class="chip" data-f="Autopropelido" aria-pressed="false">Autopropelido</button>
+<span class="count" id="count"></span>
+<select id="sort" aria-label="Ordenar"><option value="preco">Menor preço</option><option value="autonomia">Maior autonomia</option><option value="potencia">Mais potência</option></select>
+</div>
+<div class="grid" id="catGrid"></div>
+<p class="note">Preços, fichas técnicas e condições são exemplos ilustrativos.</p>
+</div></div>
+</section>
+
+<!-- DETALHE -->
+<section class="page" id="p-modelo">
+<div class="band pagehead"><div class="wrap"><div class="crumb"><a href="#catalogo">Modelos</a> / <span id="dCrumb"></span></div></div></div>
+<div class="band" style="padding-top:20px"><div class="wrap">
+<div class="det">
+<div>
+<div class="shot studio"><img class="p" id="dImg" src="img/conhaque.jpg" alt="" width="1430" height="1224"></div>
+<div class="thumbs" id="dThumbs" aria-label="Cor do banco"></div>
+</div>
+<div class="buy">
+<span class="tag" id="dCat"></span>
+<h1 id="dName" style="margin-top:12px"></h1>
+<p class="mut" id="dDesc"></p>
+<div class="keys" id="dKey"></div>
+<p style="margin:0 0 8px">Banco <b id="dColor"></b></p>
+<div class="sw" id="dSw" aria-label="Cor do banco" style="margin-bottom:24px"></div>
+<div class="panel">
+<div class="big" id="dPrice"></div>
+<p class="mut small" id="dPix" style="margin:8px 0 0"></p>
+<label>Parcelamento no cartão</label>
+<div class="inst" id="dInst"></div>
+<p id="dParc" style="font-size:18px;font-weight:600;margin:0"></p>
+<div style="display:grid;gap:10px;margin-top:18px">
+<a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Quero esta no WhatsApp</a>
+<a class="btn ghost" href="#contato">Agendar test-drive</a>
+</div>
+<p class="note" style="margin-bottom:0">WhatsApp de exemplo (11) 90000-0000. Valores ilustrativos.</p>
+</div>
+</div>
+</div>
+<h2 style="margin-top:64px">Ficha técnica</h2>
+<div class="specwrap" id="dSpecs"></div>
+<h2 style="margin-top:64px">Compare também</h2>
+<div class="grid" id="dRel"></div>
+</div></div>
+</section>
+
+<!-- SOBRE -->
+<section class="page" id="p-sobre">
+<div class="band studio"><div class="wrap two" style="align-items:center">
+<div><h1>Uma loja feita para quem quer deixar o trânsito para trás</h1><p class="lead" style="color:#55554f">A Faísca vende scooters elétricas de pneu largo para quem vai ao trabalho, faz entregas no bairro ou só quer passear sem barulho. Aqui você vê, senta, testa e sai com tudo explicado: carga da bateria, documentação e manutenção.</p></div>
+<img class="p" src="img/areia.jpg" alt="Scooter elétrica com banco areia" width="1430" height="1224">
+</div></div>
+<div class="band"><div class="wrap two">
+<div>
+<h2>O que você encontra aqui</h2>
+<div class="svc">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M13 5h3"/></svg><b>Test-drive na loja</b><span class="mut">Ande no modelo antes de comprar, com capacete e orientação.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg><b>Oficina própria</b><span class="mut">Revisão, pneus, freios e diagnóstico do controlador.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Documentação</b><span class="mut">Ajuda com Renavam, emplacamento e licenciamento.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V5h8v3"/></svg><b>Peças e acessórios</b><span class="mut">Baú, bagageiro, capacete, retrovisor e bateria extra.</span></div>
+</div>
+</div>
+<div>
+<h2>Perguntas frequentes</h2>
+<details><summary>Quanto tempo leva para carregar?</summary><p>De 5 a 8 horas numa tomada comum de 127 V ou 220 V, com o carregador que acompanha a scooter. A bateria sai da moto para carregar onde for mais prático.</p></details>
+<details><summary>Preciso de carteira de motorista?</summary><p>Para ciclomotor, sim: ACC ou CNH A, além de placa e licenciamento. O autopropelido de até 32 km/h e 1.000 W dispensa habilitação e placa.</p></details>
+<details><summary>Pode andar na chuva?</summary><p>Os modelos têm proteção contra respingos. Evite poças fundas e não lave com jato de alta pressão.</p></details>
+<details><summary>Quanto dura a bateria de lítio?</summary><p>Em geral de 800 a 1.000 ciclos de carga até perder parte da capacidade, o que dá alguns anos de uso diário.</p></details>
+<details><summary>Leva garupa?</summary><p>Sim, todos os modelos menos o Mini 1000 têm pedaleira para passageiro. Respeite a carga máxima de cada um.</p></details>
+</div>
+</div></div>
+</section>
+
+<!-- CONTATO -->
+<section class="page" id="p-contato">
+<div class="band studio" style="padding-bottom:36px"><div class="wrap"><h1>Fale com a loja</h1><p class="lead" style="color:#55554f;margin:0">Orçamento, test-drive ou oficina. Respondemos pelo WhatsApp no horário comercial.</p></div></div>
+<div class="band"><div class="wrap two">
+<div>
+<table class="ctable"><tbody>
+<tr><th>WhatsApp</th><td class="nw">(11) 90000-0000</td></tr>
+<tr><th>E-mail</th><td>contato@faiscamotos.com.br</td></tr>
+<tr><th>Endereço</th><td>Av. Exemplo, 1000, Centro<br>São Paulo, SP</td></tr>
+<tr><th>Horário</th><td>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</td></tr>
+</tbody></table>
+<p class="note">Telefone, e-mail e endereço são exemplos para trocar pelos dados reais da loja.</p>
+<div class="shot studio" style="border-radius:12px;margin-top:20px"><img class="p" src="img/azul.jpg" alt="Scooter elétrica com banco azul" width="1430" height="1224" loading="lazy"></div>
+</div>
+<form class="panel" id="form" novalidate>
+<h2 style="font-size:30px">Envie sua mensagem</h2>
+<label for="fNome">Nome</label><input id="fNome" required autocomplete="name">
+<label for="fTel">Telefone com DDD</label><input id="fTel" type="tel" required autocomplete="tel" inputmode="tel">
+<label for="fModelo">Modelo de interesse</label><select id="fModelo"></select>
+<label for="fAssunto">Assunto</label><select id="fAssunto"><option>Orçamento</option><option>Test-drive</option><option>Oficina e peças</option><option>Outro</option></select>
+<label for="fMsg">Mensagem</label><textarea id="fMsg" rows="4"></textarea>
+<button class="btn pri" type="submit" style="margin-top:20px;width:100%">Preparar mensagem no WhatsApp</button>
+<div id="fOut" aria-live="polite"></div>
+</form>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><a class="logo" href="#inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#fff"/><path d="M17 4 8 17h6l-2 9 10-13h-6z" fill="#9c4f25"/></svg><span>Faísca<small style="color:#8f8d88">Motos elétricas</small></span></a><p style="margin-top:14px">Scooters elétricas de pneu largo, test-drive, oficina e ajuda com documentação.</p></div>
+<div><b>Modelos</b><span id="fLinks"></span></div>
+<div><b>A loja</b><a href="#sobre">Sobre</a><br><a href="#contato">Contato</a><br><a href="#contato">Test-drive</a></div>
+<div><b>Atendimento</b>(11) 90000-0000<br>Seg. a sex. 9h às 18h<br>Sáb. 9h às 13h</div>
+</div>
+<div class="legal">Site de demonstração. Nome da loja, preços, especificações e contatos são exemplos ilustrativos.</div>
+</footer>
+
+<script>
+{
+const COLORS={conhaque:['Conhaque','#9c4f25'],cafe:['Café','#3a2a22'],vermelho:['Vermelho','#9e1b22'],areia:['Areia','#cdb08a'],azul:['Azul','#26457e']};
+const M=[
+{id:'classic-1500',n:'Faísca Classic 1500',cat:'Ciclomotor',w:1500,v:45,km:45,bat:'60 V 20 Ah lítio',rec:'6 a 7 h',peso:92,carga:150,preco:9990,cores:['conhaque','cafe'],freio:'Disco dianteiro e traseiro',d:'O modelo de entrada para o dia a dia: leve, silencioso e com banco conhaque de série.'},
+{id:'urban-2000',n:'Faísca Urban 2000',cat:'Ciclomotor',w:2000,v:50,km:55,bat:'60 V 20 Ah lítio',rec:'6 a 7 h',peso:98,carga:180,preco:11990,cores:['conhaque','cafe','vermelho','areia','azul'],freio:'Disco dianteiro e traseiro',d:'O mais vendido. Força para subida, alarme com controle remoto e todas as cores de banco.',top:1},
+{id:'dupla-3000',n:'Faísca Dupla 3000',cat:'Ciclomotor',w:3000,v:50,km:100,bat:'2 × 60 V 20 Ah lítio',rec:'6 a 7 h por bateria',peso:112,carga:200,preco:15490,cores:['vermelho','conhaque','cafe'],freio:'Disco hidráulico dianteiro e traseiro',d:'Duas baterias removíveis para rodar o dia inteiro. Ideal para quem trabalha com a scooter.',top:1},
+{id:'max-4000',n:'Faísca Max 4000',cat:'Ciclomotor',w:4000,v:50,km:80,bat:'72 V 30 Ah lítio',rec:'7 a 8 h',peso:118,carga:200,preco:17990,cores:['cafe','vermelho','azul'],freio:'Disco hidráulico com frenagem combinada',d:'O topo da linha no limite do ciclomotor: arranque forte, suspensão reforçada e painel digital.'},
+{id:'cargo-3000',n:'Faísca Cargo 3000',cat:'Ciclomotor',w:3000,v:50,km:110,bat:'72 V 40 Ah lítio',rec:'8 h',peso:124,carga:220,preco:18900,cores:['cafe','areia'],freio:'Disco hidráulico dianteiro e traseiro',d:'Bagageiro de aço e baú de 45 litros para entregas no bairro, com a maior autonomia da linha.',top:1},
+{id:'mini-1000',n:'Faísca Mini 1000',cat:'Autopropelido',w:1000,v:32,km:40,bat:'48 V 20 Ah lítio',rec:'5 a 6 h',peso:78,carga:120,preco:7490,cores:['azul','conhaque','areia'],freio:'Disco dianteiro e traseiro',d:'Versão compacta, limitada a 32 km/h e com 68 cm de largura. Sem placa e sem habilitação.'}
+];
+const nf=(x,d=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=x=>'R$ '+nf(x);
+const brl2=x=>'R$ '+nf(x,2);
+const WA='5511900000000';
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const $=s=>document.querySelector(s);
+const img=c=>'img/'+c+'.jpg';
+const swatches=(el,list,cur,on)=>{el.innerHTML=list.map(c=>`<button type="button" data-c="${c}" style="background:${COLORS[c][1]}" aria-label="Banco ${COLORS[c][0]}" title="${COLORS[c][0]}" aria-pressed="${c===cur}"></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(b.dataset.c)}};
+const swapImg=(el,c)=>{el.style.opacity=0;setTimeout(()=>{el.src=img(c);el.style.opacity=1},200)};
+Object.keys(COLORS).forEach(c=>{const i=new Image();i.src=img(c)});
+const card=m=>`<a class="card" href="#modelo-${m.id}"><div class="ph studio"><span class="tag ${m.cat==='Autopropelido'?'auto':''}">${m.cat}</span><img class="p" src="${img(m.cores[0])}" alt="${m.n}" width="1430" height="1224" loading="lazy"></div><div class="bd"><h3>${m.n}</h3><div class="line">${nf(m.w)} W · ${m.v} km/h · até ${m.km} km</div><div class="foot"><div class="price">${brl(m.preco)}<small>12× de <span class="nw">${brl2(m.preco/12)}</span></small></div><span class="more">Ver detalhes →</span></div></div></a>`;
+
+/* home */
+$('#fromPrice').textContent=brl(Math.min(...M.map(m=>m.preco)));
+swatches($('#heroSw'),Object.keys(COLORS),'conhaque',c=>{swapImg($('#heroImg'),c);$('#heroColor').textContent=COLORS[c][0]});
+$('#featured').innerHTML=M.filter(m=>m.top).map(card).join('');
+$('#fLinks').innerHTML=M.map(m=>`<a href="#modelo-${m.id}">${m.n.replace('Faísca ','')}</a>`).join('<br>');
+const calc=()=>{const km=+$('#km').value,g=+$('#gas').value||0,k=+$('#kwh').value||0;$('#kmOut').textContent=km;const d=22,gas=km*d/40*g,el=km*d*0.024*k,mx=Math.max(gas,el,1);
+$('#bars').innerHTML=[['Moto a gasolina',gas,'#a3a29e'],['Scooter elétrica',el,'var(--acc)']].map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="tr"><div class="fl" style="width:${Math.max(v/mx*100,1)}%;background:${c}"></div></div><span class="v">${brl2(v)}/mês</span></div>`).join('');
+$('#save').textContent=brl2(Math.max(gas-el,0))+' por mês';$('#kmCost').textContent=brl2(0.024*k)};
+['#km','#gas','#kwh'].forEach(s=>$(s).addEventListener('input',calc));calc();
+
+/* catalog */
+let f='todas';
+const sorters={preco:(a,b)=>a.preco-b.preco,autonomia:(a,b)=>b.km-a.km,potencia:(a,b)=>b.w-a.w};
+const renderCat=()=>{const l=M.filter(m=>f==='todas'||m.cat===f).sort(sorters[$('#sort').value]);$('#catGrid').innerHTML=l.map(card).join('');$('#count').textContent=l.length+(l.length===1?' modelo':' modelos')};
+document.querySelectorAll('.filters .chip').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('.filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCat()});
+$('#sort').onchange=renderCat;renderCat();
+
+/* detail */
+let parc=12,cur=M[1],cor='';
+const setParc=()=>{$('#dParc').textContent=parc===1?'À vista no cartão: '+brl2(cur.preco):parc+'× de '+brl2(cur.preco/parc)+' sem juros';$('#dInst').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===parc))};
+const setWa=()=>{$('#dWa').href=waLink(`Olá! Tenho interesse na ${cur.n} com banco ${COLORS[cor][0].toLowerCase()}. Pode me passar mais informações?`)};
+$('#dInst').innerHTML=[1,6,10,12].map(n=>`<button type="button" class="chip" data-n="${n}">${n===1?'À vista':n+'×'}</button>`).join('');
+$('#dInst').onclick=e=>{const b=e.target.closest('button');if(b){parc=+b.dataset.n;setParc()}};
+const pickColor=c=>{cor=c;swapImg($('#dImg'),c);$('#dColor').textContent=COLORS[c][0];setWa();
+$('#dSw').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));$('#dThumbs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c))};
+const showModel=id=>{cur=M.find(m=>m.id===id)||M[1];cor=cur.cores[0];
+$('#dCrumb').textContent=cur.n;$('#dName').textContent=cur.n;$('#dDesc').textContent=cur.d;$('#dCat').textContent=cur.cat;$('#dCat').className='tag'+(cur.cat==='Autopropelido'?' auto':'');
+$('#dImg').src=img(cor);$('#dImg').alt=cur.n+' com banco '+COLORS[cor][0].toLowerCase();$('#dColor').textContent=COLORS[cor][0];
+swatches($('#dSw'),cur.cores,cor,pickColor);
+$('#dThumbs').innerHTML=cur.cores.map(c=>`<button type="button" data-c="${c}" aria-label="Banco ${COLORS[c][0]}" aria-pressed="${c===cor}"><img src="${img(c)}" alt="" width="1430" height="1224"></button>`).join('');
+$('#dThumbs').onclick=e=>{const b=e.target.closest('button');if(b)pickColor(b.dataset.c)};
+$('#dKey').innerHTML=`<div><b>${nf(cur.w)} W</b><span>potência</span></div><div><b>${cur.v} km/h</b><span>velocidade máx.</span></div><div><b>${cur.km} km</b><span>autonomia</span></div>`;
+$('#dPrice').textContent=brl(cur.preco);$('#dPix').textContent='No Pix '+brl2(cur.preco*0.95)+', com 5% de desconto';
+const rows=[['Categoria',cur.cat],['Motor',nf(cur.w)+' W, no cubo traseiro, sem escovas'],['Velocidade máxima',cur.v+' km/h'+(cur.cat==='Ciclomotor'?', limitada eletronicamente':'')],['Autonomia','Até '+cur.km+' km, conforme peso e relevo'],['Bateria',cur.bat+', removível'],['Recarga',cur.rec+' em tomada 127 V ou 220 V'],['Pneus','18 × 9,5 pol., sem câmara'],['Freios',cur.freio],['Peso sem bateria',cur.peso+' kg'],['Carga máxima',cur.carga+' kg'],['Itens de série','Farol e lanterna de LED, piscas, retrovisores, painel digital, alarme e campainha'],['Habilitação',cur.cat==='Ciclomotor'?'ACC ou CNH A, com placa':'Não exige'],['Garantia','1 ano no motor e controlador, 6 meses na bateria']];
+const half=Math.ceil(rows.length/2),tb=r=>`<table><tbody>${r.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`;
+$('#dSpecs').innerHTML=tb(rows.slice(0,half))+tb(rows.slice(half));
+$('#dRel').innerHTML=M.filter(m=>m.id!==cur.id).sort((a,b)=>Math.abs(a.preco-cur.preco)-Math.abs(b.preco-cur.preco)).slice(0,3).map(card).join('');
+parc=12;setParc();setWa()};
+
+/* contact */
+$('#fModelo').innerHTML='<option>Ainda não sei</option>'+M.map(m=>`<option>${m.n}</option>`).join('');
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fNome').value.trim(),t=$('#fTel').value.trim(),out=$('#fOut');
+if(!n||!t){out.innerHTML='<div class="err">Preencha nome e telefone para continuar.</div>';return}
+const txt=`Olá! Sou ${n} (${t}). Assunto: ${$('#fAssunto').value}. Modelo: ${$('#fModelo').value}. ${$('#fMsg').value.trim()}`;
+out.innerHTML='<div class="ok"><b>Mensagem pronta.</b> Toque abaixo para abrir o WhatsApp e enviar.<br><a class="btn wa sm" style="margin-top:12px" target="_blank" rel="noopener"></a></div>';
+const a=out.querySelector('a');a.href=waLink(txt);a.textContent='Abrir no WhatsApp'});
+
+/* router */
+const pages=['inicio','catalogo','sobre','contato'];
+const route=()=>{const h=location.hash.slice(1)||'inicio';let p=pages.includes(h)?h:'inicio';
+if(h.startsWith('modelo-')){p='modelo';showModel(h.slice(7))}
+document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p||(p==='modelo'&&a.dataset.p==='catalogo')));
+window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
