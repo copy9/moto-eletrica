@@ -395,7 +395,7 @@ footer .logo{color:#fff}
 <label for="fModelo">Modelo de interesse</label><select id="fModelo"></select>
 <label for="fAssunto">Assunto</label><select id="fAssunto"><option>Orçamento</option><option>Test-drive</option><option>Oficina e peças</option><option>Outro</option></select>
 <label for="fMsg">Mensagem</label><textarea id="fMsg" rows="4"></textarea>
-<button class="btn pri" type="submit" style="margin-top:20px;width:100%">Preparar mensagem no WhatsApp</button>
+<a class="btn wa" id="fSend" href="#" target="_blank" rel="noopener" style="margin-top:20px;width:100%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Enviar pelo WhatsApp</a>
 <div id="fOut" aria-live="polite"></div>
 </form>
 </div></div>
@@ -475,11 +475,13 @@ parc=12;setParc();setWa()};
 
 /* contact */
 $('#fModelo').innerHTML='<option>Ainda não sei</option>'+M.map(m=>`<option>${m.n}</option>`).join('');
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fNome').value.trim(),t=$('#fTel').value.trim(),out=$('#fOut');
-if(!n||!t){out.innerHTML='<div class="err">Preencha nome e telefone para continuar.</div>';return}
-const txt=`Olá! Sou ${n} (${t}). Assunto: ${$('#fAssunto').value}. Modelo: ${$('#fModelo').value}. ${$('#fMsg').value.trim()}`;
-out.innerHTML='<div class="ok"><b>Mensagem pronta.</b> Toque abaixo para abrir o WhatsApp e enviar.<br><a class="btn wa sm" style="margin-top:12px" target="_blank" rel="noopener"></a></div>';
-const a=out.querySelector('a');a.href=waLink(txt);a.textContent='Abrir no WhatsApp'});
+const fTxt=()=>`Olá! Sou ${$('#fNome').value.trim()} (${$('#fTel').value.trim()}). Assunto: ${$('#fAssunto').value}. Modelo: ${$('#fModelo').value}. ${$('#fMsg').value.trim()}`;
+const fUpd=()=>{$('#fSend').href=waLink(fTxt())};
+$('#form').addEventListener('input',fUpd);$('#form').addEventListener('change',fUpd);fUpd();
+$('#fSend').addEventListener('click',e=>{const out=$('#fOut');fUpd();
+if(!$('#fNome').value.trim()||!$('#fTel').value.trim()){e.preventDefault();out.innerHTML='<div class="err">Preencha nome e telefone para continuar.</div>';return}
+out.innerHTML='<div class="ok"><b>Abrindo o WhatsApp.</b> Sua mensagem já vai escrita, é só tocar em enviar.</div>'});
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#fSend').click()});
 
 /* router */
 const pages=['inicio','catalogo','sobre','contato'];
